@@ -529,6 +529,36 @@ header .byline { font-family: var(--sans); font-size: 13.5px; color: var(--paper
 .sprow .sparrow { color: var(--faint); font-size: 12px; }
 .sprow .spnote { font-size: 12px; color: var(--paper-dim); }
 
+/* ---- order: one quiet label style, reading text in sans, boxes on an even grid ---- */
+header { align-items: center; }
+header .livetag { font-family: var(--sans); font-size: 12.5px; color: var(--faint); }
+header .livetag .live { color: var(--mint); font-size: 9px; vertical-align: 2px; }
+header .byline { margin-left: auto; }
+.eyebrow, .caption details.eng summary, .eng-box summary, .more summary, .rawbox > summary { font-family: var(--sans); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); }
+.play .aside { display: block; font-size: 13px; margin-top: 2px; }
+.more, .eng-box { margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--line); }
+.more summary, .rawbox > summary { cursor: pointer; }
+.more p { font-family: var(--sans); font-size: 13.5px; color: var(--paper-dim); margin: 10px 0 8px; }
+.more .nl { margin-top: 0; }
+.eng-box .links { display: flex; flex-wrap: wrap; gap: 14px; margin: 12px 0 0; font-size: 13.5px; }
+.tabs button { font-family: var(--sans); text-transform: none; letter-spacing: 0; font-size: 14px; padding: 10px 18px; }
+.models { position: static; border-bottom: 0; margin-bottom: 4px; background: transparent; }
+#map { max-width: 760px; height: 250px; }
+.empty { font-family: var(--sans); font-size: 14px; }
+.map .node .nm { font-family: var(--sans); font-size: 13px; letter-spacing: 0; text-transform: capitalize; color: var(--paper-dim); }
+.map .node .bal { font-size: 16px; }
+.map .node .sub { font-family: var(--sans); font-size: 12px; }
+.rawbox { margin-top: 8px; padding-top: 12px; border-top: 1px solid var(--line); }
+.rawbox #calls { margin-top: 10px; }
+.smap { padding-top: 34px; align-items: stretch; }
+.st { justify-content: center; min-height: 0; }
+.st .sline { font-family: var(--sans); font-size: 13px; }
+.stoken { font-family: var(--sans); font-size: 13px; }
+.sdetail { min-height: 0; }
+.tape-col .tape-head p { font-size: 14px; }
+.tape .plainline { font-family: var(--sans); font-size: 15px; font-weight: 600; color: var(--ink); margin-bottom: 3px; }
+.tape .payload { font-size: 12px; }
+
 @media (max-width: 860px) {
     .smap { grid-template-columns: 1fr; grid-template-areas: "request" "checks" "record" "balances" "told"; gap: 14px; }
     .st { min-height: 0; }
@@ -536,7 +566,9 @@ header .byline { font-family: var(--sans); font-size: 13.5px; color: var(--paper
     .viewswitch .replay { margin-left: 8px; }
     .layout { grid-template-columns: 1fr; height: auto; }
     .happened .back { display: inline-block; }
-    .tabs button { flex: 1 1 0; padding: 9px 6px; letter-spacing: .06em; text-align: center; }
+    .tabs button { flex: 1 1 0; padding: 9px 6px; text-align: center; }
+    .smap { padding-top: 0; }
+    header .byline { margin-left: 0; }
     .col { max-height: none; }
     .panel { border-left: none; border-top: 1px solid var(--line); height: auto; }
     .panes { height: 70vh; }
@@ -546,24 +578,17 @@ header .byline { font-family: var(--sans); font-size: 13.5px; color: var(--paper
 </head>
 <body class="fresh">
 <header>
-    <h1>A payment ledger you can try <span class="dim">· ledger-core, <span class="live">●</span> running live</span></h1>
+    <h1>A payment ledger you can try</h1>
+    <span class="livetag"><span class="live">●</span> live</span>
     <p class="byline">Built by <a href="https://avelent.work" rel="author">Andrei Velent</a>, Staff Software Engineer · <a href="https://avelent.work">about me and contact</a></p>
-    <nav class="links">
-        <a href="/api/docs">api docs</a>
-        <a id="lnk-grafana" href="http://localhost:3000" rel="noopener">grafana</a>
-        <a id="lnk-prometheus" href="http://localhost:9090" rel="noopener">prometheus</a>
-        <a href="https://github.com/xdrew/ledger" rel="noopener">source</a>
-    </nav>
 </header>
 
 <div class="layout">
     <section class="col scenarios" id="steps" aria-label="Steps to try">
         <p class="lead">This is the part of a bank or payment app that keeps track of who has how much.
-            <strong>Money is never lost and never spent twice</strong>, even when two payments arrive at the same instant or something fails halfway.
-            Nothing here is staged: every button talks to the real running system.</p>
+            <strong>Money is never lost and never spent twice</strong>, even when two payments arrive at the same instant.</p>
 
-        <button id="play" class="play">▶ Play the whole story <span class="aside">· under a minute</span></button>
-        <p class="facts">About 250 automated tests · 98% mutation score · deployed to Kubernetes by CI · PHP 8.5, Symfony 8, PostgreSQL 18</p>
+        <button id="play" class="play">▶ Play the whole story <span class="aside">under a minute, with real requests</span></button>
 
         <div class="eyebrow divider">or go step by step</div>
         <div class="step"><span class="n">1</span><button id="s1">Open two accounts: Alice and Bob</button></div>
@@ -571,29 +596,36 @@ header .byline { font-family: var(--sans); font-size: 13.5px; color: var(--paper
         <div class="step"><span class="n">3</span><button id="s3" disabled>Send 30.00 from Alice to Bob</button></div>
         <div class="step"><span class="n">4</span><button id="s4" disabled>Try to send 500.00 Alice doesn’t have</button></div>
         <div class="step"><span class="n">5</span><button id="s5" disabled>Send the payment from step 3 again by mistake</button></div>
+        <div class="step race"><span class="n">6</span><button id="race">Double-spend race: two payments, money for one</button></div>
 
-        <div class="eyebrow divider">two payments at once</div>
-        <div class="step race"><span class="n">⚡</span><button id="race">Double-spend race: two payments, money for one</button></div>
-
-        <div class="eyebrow divider">when something is wrong</div>
-        <div class="step edge"><span class="n">·</span><button id="e1" disabled>Reuse a payment ID with different details</button></div>
-        <div class="step edge"><span class="n">·</span><button id="e2" disabled>Deposit zero</button></div>
-        <div class="step edge"><span class="n">·</span><button id="e3" disabled>Deposit euros into a dollar account</button></div>
-        <div class="step edge"><span class="n">·</span><button id="e4" disabled>Send to an account that doesn’t exist</button></div>
-
-        <div class="nl">
-            <div class="eyebrow">ask in plain English</div>
-            <input type="text" id="nlq" placeholder="how much did alice deposit?" spellcheck="false">
-            <button id="nlgo" disabled>Ask</button>
-        </div>
+        <details class="more">
+            <summary>More to try</summary>
+            <p>What the ledger does when a request is wrong:</p>
+            <div class="step edge"><span class="n">·</span><button id="e1" disabled>Reuse a payment ID with different details</button></div>
+            <div class="step edge"><span class="n">·</span><button id="e2" disabled>Deposit zero</button></div>
+            <div class="step edge"><span class="n">·</span><button id="e3" disabled>Deposit euros into a dollar account</button></div>
+            <div class="step edge"><span class="n">·</span><button id="e4" disabled>Send to an account that doesn’t exist</button></div>
+            <p><label for="nlq">Or ask a question in plain English:</label></p>
+            <div class="nl">
+                <input type="text" id="nlq" placeholder="how much did alice deposit?" spellcheck="false">
+                <button id="nlgo" disabled>Ask</button>
+            </div>
+        </details>
 
         <details class="eng-box">
             <summary>For engineers</summary>
-            <p>The page is a plain client of the public API: it has no backdoor and signs every call with this key, as an outside integrator would.</p>
+            <p>The project is called ledger-core. This page is a plain client of its public API: it has no backdoor and signs every call with this key, as an outside integrator would.</p>
             <div class="key">
                 <label for="apikey">api key</label>
                 <input type="text" id="apikey" spellcheck="false" autocomplete="off">
             </div>
+            <nav class="links">
+                <a href="/api/docs">api docs</a>
+                <a id="lnk-grafana" href="http://localhost:3000" rel="noopener">grafana</a>
+                <a id="lnk-prometheus" href="http://localhost:9090" rel="noopener">prometheus</a>
+                <a href="https://github.com/xdrew/ledger" rel="noopener">source</a>
+            </nav>
+            <p class="facts">About 250 automated tests · 98% mutation score · deployed to Kubernetes by CI · PHP 8.5, Symfony 8, PostgreSQL 18</p>
         </details>
     </section>
 
@@ -604,9 +636,9 @@ header .byline { font-family: var(--sans); font-size: 13.5px; color: var(--paper
             <a class="back" href="#steps">↑ back to the steps</a>
         </div>
         <div class="tabs" role="tablist">
-            <button data-tab="map" class="on" role="tab" aria-selected="true">balances</button>
-            <button data-tab="flow" role="tab" aria-selected="false">how it works inside</button>
-            <button data-tab="journal" role="tab" aria-selected="false">full record</button>
+            <button data-tab="map" class="on" role="tab" aria-selected="true">Balances</button>
+            <button data-tab="flow" role="tab" aria-selected="false">How it works</button>
+            <button data-tab="journal" role="tab" aria-selected="false">Full record</button>
         </div>
         <div class="panes">
             <!-- TAB: money map — accounts as places + the api exchange that moved them -->
@@ -615,10 +647,10 @@ header .byline { font-family: var(--sans); font-size: 13.5px; color: var(--paper
                     <div class="eyebrow">who has how much <span class="aside">· updated a moment after each change</span><span id="sync" class="sync"></span></div>
                     <div id="balances"><div class="empty">Balances appear here once the accounts exist.</div></div>
                 </div>
-                <div class="exchange">
-                    <div class="eyebrow">the raw conversation <span class="aside">· what was asked and what the system answered</span></div>
+                <details class="exchange rawbox">
+                    <summary>For engineers: the raw requests and answers</summary>
                     <div id="calls"><div class="empty">Nothing has been asked yet.</div></div>
-                </div>
+                </details>
             </div>
 
             <!-- TAB: event flow — one event through the machine, driven by the same calls -->
@@ -629,7 +661,7 @@ header .byline { font-family: var(--sans); font-size: 13.5px; color: var(--paper
                     <button id="sreplay" class="replay" disabled title="Play the journey of the last request again">↻ replay the last request</button>
                 </div>
                 <div class="simple" id="simple">
-                    <p class="shint">Each request takes this path. Run one of the steps and watch it travel; click any box to see what it does.</p>
+                    <p class="shint">Every request takes this path, left to right. Click a box to read what happens there.</p>
                     <div class="smap" id="smap">
                         <svg id="swires" aria-hidden="true"></svg>
                         <button class="st" data-st="request" style="grid-area: request"><span class="sn">1</span><span class="sname">A request comes in</span><span class="sline" id="sc-request">waiting for the first one</span></button>
@@ -638,7 +670,7 @@ header .byline { font-family: var(--sans); font-size: 13.5px; color: var(--paper
                         <button class="st" data-st="balances" style="grid-area: balances"><span class="sn">4</span><span class="sname">Balances</span><span class="sline" id="sc-balances">worked out from the book</span></button>
                         <button class="st" data-st="told" style="grid-area: told"><span class="sn">5</span><span class="sname">Other systems are told</span><span class="sline" id="sc-told">0 announcements</span></button>
                     </div>
-                    <div class="sdetail" id="sdetail" aria-live="polite"><p class="splain">Click a box above to see what happens there and why it matters.</p></div>
+                    <div class="sdetail" id="sdetail" aria-live="polite"></div>
                     <div class="spay">
                         <div class="eyebrow">a payment, step by step</div>
                         <div id="spayments"><p class="sempty">Payments appear here from step 3 on: money is set aside first, then written in the books, then handed over.</p></div>
@@ -790,7 +822,7 @@ header .byline { font-family: var(--sans); font-size: 13.5px; color: var(--paper
             map.append(svg);
             const world = el("div", "node world");
             world.dataset.name = "world";
-            world.append(el("div", "nm", "world"));
+            world.append(el("div", "nm", "outside"));
             world.style.left = "10%";
             world.style.top = "50%";
             map.append(world);
@@ -805,7 +837,7 @@ header .byline { font-family: var(--sans); font-size: 13.5px; color: var(--paper
         const slot = slotByName[name] ??= PLACES[name] ?? SPARE_SLOTS[Object.keys(slotByName).filter(n => !PLACES[n]).length % SPARE_SLOTS.length];
         node = el("div", "node");
         node.dataset.name = name;
-        node.append(el("div", "nm", name), el("div", "bal", "…"), el("div", "sub", "awaiting projection"));
+        node.append(el("div", "nm", name), el("div", "bal", "…"), el("div", "sub", "one moment…"));
         node.style.left = slot.x + "%";
         node.style.top = slot.y + "%";
         map.append(node);
@@ -830,10 +862,10 @@ header .byline { font-family: var(--sans); font-size: 13.5px; color: var(--paper
             lag += behind;
             node.querySelector(".bal").textContent = money(r.available, r.currency);
             const sub = node.querySelector(".sub");
-            const bits = ["v" + r.version];
-            if (behind > 0) bits.push("behind " + behind);
-            if (r.reserved > 0) bits.push("reserved " + money(r.reserved, ""));
-            sub.textContent = bits.join(" · ");
+            const bits = [];
+            if (behind > 0) bits.push("catching up");
+            if (r.reserved > 0) bits.push("set aside " + money(r.reserved, ""));
+            sub.textContent = bits.join(" · ") || "\u00a0";
             sub.className = "sub" + (behind > 0 || r.reserved > 0 ? " hot" : "");
         }
         return { allProjected: projected === names.length, key: keys.join("|"), lag };
@@ -876,7 +908,8 @@ header .byline { font-family: var(--sans); font-size: 13.5px; color: var(--paper
                 corr.append(dot, document.createTextNode(e.correlationId.slice(0, 8)));
                 l1.append(corr);
             }
-            body.append(l1, el("div", "payload", JSON.stringify(e.payload)));
+            body.append(el("div", "plainline", simple.plain({ type: e.type, acct: e.streamType === "account" ? e.label : null, amount: typeof e.payload?.amount === "number" ? e.payload.amount : null })),
+                l1, el("div", "payload", JSON.stringify(e.payload)));
             row.append(body);
             tape.append(row);
             bump("journal");
@@ -1759,7 +1792,7 @@ header .byline { font-family: var(--sans); font-size: 13.5px; color: var(--paper
         const ASK = { account_opened: "open an account", funds_deposited: "add money", funds_held: "send a payment", transfer_initiated: "send a payment" };
         const PAYNAME = { t1: "30.00 from Alice to Bob", t2: "500.00 from Alice to Bob", race: "50.00, one of the two at once", ghost: "to an account that doesn’t exist" };
         const cap = (t) => t ? t.charAt(0).toUpperCase() + t.slice(1) : t;
-        const plainOf = (ev) => (ev.acct ? cap(ev.acct) + ": " : "") + (PLAIN[short(ev.type)] || short(ev.type).replace(/_/g, " ")) + (ev.amount ? " " + money(ev.amount) : "");
+        const plainOf = (ev) => cap((ev.acct ? cap(ev.acct) + ": " : "") + (PLAIN[short(ev.type)] || short(ev.type).replace(/_/g, " ")) + (ev.amount ? " " + money(ev.amount) : ""));
         const isBad = (ev) => /failed/.test(ev.type);
 
         function drawWires() {
@@ -1782,19 +1815,38 @@ header .byline { font-family: var(--sans); font-size: 13.5px; color: var(--paper
         const centre = (id) => { const box = map.getBoundingClientRect(), r = sts[id].getBoundingClientRect(); return { x: r.left - box.left + r.width / 2, y: r.top - box.top + r.height / 2 }; };
         const light = (id, bad) => { const n = sts[id]; n.classList.add("lit"); n.classList.toggle("bad", !!bad); setTimeout(() => n.classList.remove("lit", "bad"), 900); };
 
-        // A labelled token travels from one box to the next; it never holds up the real pipeline.
-        async function travel(from, to, label, cls) {
-            if (noMotion || $("simple").offsetParent === null) { light(to, cls === "bad"); return; }
+        // A label rides the lane above the boxes from one to the next, one label at a time, so it never covers
+        // what the boxes say. The two branches out of the record book only light up: their boxes report the rest.
+        const oneColumn = () => getComputedStyle(map).gridTemplateColumns.trim().split(/\s+/).length < 2;
+        const MAIN = { "request>checks": 1, "checks>record": 1 };
+        let lane = Promise.resolve(), waiting = 0;
+        async function pulse(from, to, bad) {
+            const wire = wires.querySelector('[data-wire="' + from + ">" + to + '"]');
+            wire?.classList.add("hot");
+            await sleep(noMotion ? 0 : 450);
+            wire?.classList.remove("hot");
+            light(to, bad);
+        }
+        async function ride(from, to, label, cls) {
             const wire = wires.querySelector('[data-wire="' + from + ">" + to + '"]');
             wire?.classList.add("hot");
             const tok = el("div", "stoken" + (cls ? " " + cls : ""), label);
             map.append(tok);
-            const a = centre(from), b = centre(to), w = tok.offsetWidth / 2, h = tok.offsetHeight / 2;
-            await tok.animate([{ transform: `translate(${a.x - w}px, ${a.y - h}px)`, opacity: .2 }, { opacity: 1, offset: .15 }, { transform: `translate(${b.x - w}px, ${b.y - h}px)`, opacity: 1 }],
-                { duration: Math.max(500, speedMs() * 0.8), easing: "ease-in-out", fill: "forwards" }).finished;
+            const a = centre(from), b = centre(to), w = tok.offsetWidth / 2;
+            const hurry = Math.min(4, 1 + waiting);                                  // a burst of lines moves faster, never piles up
+            await tok.animate([{ transform: `translate(${a.x - w}px, 4px)`, opacity: 0 }, { opacity: 1, offset: .15 }, { opacity: 1, offset: .85 }, { transform: `translate(${b.x - w}px, 4px)`, opacity: 0 }],
+                { duration: Math.max(280, speedMs() * 0.9 / hurry), easing: "ease-in-out", fill: "forwards" }).finished;
             tok.remove();
             wire?.classList.remove("hot");
             light(to, cls === "bad");
+        }
+        function travel(from, to, label, cls) {
+            if ($("simple").offsetParent === null) return Promise.resolve();
+            const main = MAIN[from + ">" + to];
+            waiting += 1;
+            lane = lane.then(() => (main && !noMotion && !oneColumn()) ? ride(from, to, label, cls) : pulse(from, to, cls === "bad"))
+                .catch(() => {}).then(() => { waiting -= 1; });
+            return lane;
         }
 
         let requests = 0, lines = 0, told = 0, batch = [], batchOpen = false;
@@ -1874,6 +1926,7 @@ header .byline { font-family: var(--sans); font-size: 13.5px; color: var(--paper
             d.append(el("h3", "", title), el("p", "splain", what), el("p", "swhy", why), el("p", "seng", "Engineers call this: " + eng));
         }
         for (const [id, n] of Object.entries(sts)) n.addEventListener("click", () => select(id));
+        select("record");
 
         $("sreplay").addEventListener("click", async () => {
             const steps = batch.slice();
@@ -1898,7 +1951,7 @@ header .byline { font-family: var(--sans); font-size: 13.5px; color: var(--paper
             if (eng) drawRails(); else drawWires();
         });
         new ResizeObserver(drawWires).observe(map);
-        return { request, recorded, projected, told: toldOne };
+        return { request, recorded, projected, told: toldOne, plain: plainOf };
     })();
 
     /* ---------- the tour: presses the five steps and the race for the visitor, pausing to let each result be read ---------- */
