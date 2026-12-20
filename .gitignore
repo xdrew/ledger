@@ -2,6 +2,7 @@
 /vendor-bin/*/vendor/
 /var/
 /config/reference.php
+/config/schema.json
 /.env.local
 /.env.*.local
 /composer.lock.bak
