@@ -87,13 +87,13 @@ header h1 { font-size: 17px; font-weight: 600; letter-spacing: .04em; }
 header h1 .dim { color: var(--faint); font-weight: 400; }
 header h1 .live { color: var(--mint); font-size: 10px; vertical-align: 2px; }
 header .links { margin-left: auto; display: flex; gap: 14px; font-size: 13.5px; align-items: baseline; }
-header .key { display: flex; gap: 6px; align-items: baseline; }
-header .key input { width: 200px; padding: 3px 6px; font-size: 13.5px; }
-header .key label { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--faint); }
+.key { display: flex; gap: 6px; align-items: baseline; margin-top: 8px; }
+.key input { padding: 3px 6px; font-size: 13.5px; }
+.key label { flex: 0 0 auto; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--faint); }
 
 .layout {
     display: grid;
-    grid-template-columns: 250px 1fr;
+    grid-template-columns: 330px 1fr;
     gap: 0;
     height: calc(100vh - 54px);
 }
@@ -112,15 +112,22 @@ header .key label { font-size: 11px; letter-spacing: .14em; text-transform: uppe
 .scenarios .step.race button { border-left: 3px solid var(--red); }
 .scenarios .step.race .n { color: var(--red); border-color: var(--red); }
 .scenarios .step.edge button { color: var(--paper-dim); }
-.caption {
-    margin-top: 14px;
-    padding: 10px;
-    border-left: 2px solid var(--amber);
-    background: var(--ink-2);
-    color: var(--paper-dim);
-    font-size: 13.5px;
-    min-height: 58px;
-}
+/* prose a non-engineer reads is set in a plain sans; data and code stay monospace */
+.lead, .caption .plain, .eng-box p, .tape-head p { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.lead { font-size: 15px; line-height: 1.5; color: var(--paper); margin-bottom: 18px; }
+.aside { text-transform: none; letter-spacing: 0; color: var(--faint); }
+.scenarios .step.next button { background: var(--settle); border-color: var(--mint); font-weight: 600; }
+.scenarios .step.next .n { color: var(--ink); background: var(--mint); border-color: var(--mint); font-weight: 600; }
+.scenarios .step.next button::before { content: "Next: "; color: var(--mint); }
+.happened { flex: 0 0 auto; padding: 14px 18px 12px; border-bottom: 1px solid var(--line); background: var(--ink-2); }
+.happened .back { display: none; font-size: 13px; margin-top: 8px; }
+.caption { padding-left: 12px; border-left: 3px solid var(--amber); color: var(--paper-dim); font-size: 13.5px; }
+.caption .plain { font-size: 17px; line-height: 1.45; color: var(--paper); max-width: 70ch; }
+.caption details.eng { margin-top: 8px; }
+.caption details.eng summary, .eng-box summary { cursor: pointer; color: var(--faint); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+.caption .eng-text { margin-top: 6px; max-width: 90ch; }
+.eng-box { margin-top: 22px; padding-top: 12px; border-top: 1px solid var(--line); }
+.eng-box p { font-size: 13px; color: var(--paper-dim); margin-top: 8px; }
 .caption.ok { border-left-color: var(--mint); }
 .caption.bad { border-left-color: var(--red); }
 .caption strong { color: var(--paper); }
@@ -446,6 +453,8 @@ header .key label { font-size: 11px; letter-spacing: .14em; text-transform: uppe
 
 @media (max-width: 860px) {
     .layout { grid-template-columns: 1fr; height: auto; }
+    .happened .back { display: inline-block; }
+    .tabs button { flex: 1 1 0; padding: 9px 6px; letter-spacing: .06em; text-align: center; }
     .col { max-height: none; }
     .panel { border-left: none; border-top: 1px solid var(--line); height: auto; }
     .panes { height: 70vh; }
@@ -455,11 +464,7 @@ header .key label { font-size: 11px; letter-spacing: .14em; text-transform: uppe
 </head>
 <body>
 <header>
-    <h1>ledger-core <span class="dim">· playground — an event-sourced ledger, <span class="live">●</span> live</span></h1>
-    <div class="key">
-        <label for="apikey">api key</label>
-        <input type="text" id="apikey" spellcheck="false" autocomplete="off">
-    </div>
+    <h1>A payment ledger you can try <span class="dim">· ledger-core, <span class="live">●</span> running live</span></h1>
     <nav class="links">
         <a href="/api/docs">api docs</a>
         <a id="lnk-grafana" href="http://localhost:3000" rel="noopener">grafana</a>
@@ -469,48 +474,63 @@ header .key label { font-size: 11px; letter-spacing: .14em; text-transform: uppe
 </header>
 
 <div class="layout">
-    <section class="col scenarios" aria-label="Scenarios">
-        <div class="eyebrow">the story</div>
-        <div class="step"><span class="n">1</span><button id="s1">Open two accounts (alice, bob)</button></div>
-        <div class="step"><span class="n">2</span><button id="s2" disabled>Deposit 100.00 into alice</button></div>
-        <div class="step"><span class="n">3</span><button id="s3" disabled>Transfer 30.00 alice → bob</button></div>
-        <div class="step"><span class="n">4</span><button id="s4" disabled>Transfer 500.00 — insufficient funds</button></div>
-        <div class="step"><span class="n">5</span><button id="s5" disabled>Replay step 3’s exact request</button></div>
+    <section class="col scenarios" id="steps" aria-label="Steps to try">
+        <p class="lead">This is the part of a bank or payment app that keeps track of who has how much.
+            Press the steps in order and watch the money move. Nothing is staged: every button talks to the real running system.</p>
 
-        <div class="eyebrow divider">concurrency</div>
-        <div class="step race"><span class="n">⚡</span><button id="race">Double-spend race: 2 transfers, funds for 1</button></div>
+        <div class="eyebrow">try it in five steps</div>
+        <div class="step"><span class="n">1</span><button id="s1">Open two accounts: Alice and Bob</button></div>
+        <div class="step"><span class="n">2</span><button id="s2" disabled>Put 100.00 into Alice’s account</button></div>
+        <div class="step"><span class="n">3</span><button id="s3" disabled>Send 30.00 from Alice to Bob</button></div>
+        <div class="step"><span class="n">4</span><button id="s4" disabled>Try to send 500.00 Alice doesn’t have</button></div>
+        <div class="step"><span class="n">5</span><button id="s5" disabled>Send the payment from step 3 again by mistake</button></div>
 
-        <div class="eyebrow divider">failure design</div>
-        <div class="step edge"><span class="n">·</span><button id="e1" disabled>Reuse an idempotency key, new payload</button></div>
-        <div class="step edge"><span class="n">·</span><button id="e2" disabled>Deposit 0.00</button></div>
-        <div class="step edge"><span class="n">·</span><button id="e3" disabled>Deposit in the wrong currency</button></div>
-        <div class="step edge"><span class="n">·</span><button id="e4" disabled>Transfer to a nonexistent account</button></div>
+        <div class="eyebrow divider">the hard case: two payments at once</div>
+        <div class="step race"><span class="n">⚡</span><button id="race">Double-spend race: two payments, money for one</button></div>
 
-        <div class="caption" id="caption">Every button here makes real calls to the public API with the key above — the page has no backdoor. Start with step 1, then watch it land on the three tabs to the right.</div>
+        <div class="eyebrow divider">what happens when something is wrong</div>
+        <div class="step edge"><span class="n">·</span><button id="e1" disabled>Reuse a payment ID with different details</button></div>
+        <div class="step edge"><span class="n">·</span><button id="e2" disabled>Deposit zero</button></div>
+        <div class="step edge"><span class="n">·</span><button id="e3" disabled>Deposit euros into a dollar account</button></div>
+        <div class="step edge"><span class="n">·</span><button id="e4" disabled>Send to an account that doesn’t exist</button></div>
 
         <div class="nl">
-            <div class="eyebrow">ask the statement</div>
+            <div class="eyebrow">ask about Alice’s account in plain English</div>
             <input type="text" id="nlq" placeholder="how much did alice deposit?" spellcheck="false">
             <button id="nlgo" disabled>Ask</button>
         </div>
+
+        <details class="eng-box">
+            <summary>For engineers</summary>
+            <p>The page is a plain client of the public API: it has no backdoor and signs every call with this key, as an outside integrator would.</p>
+            <div class="key">
+                <label for="apikey">api key</label>
+                <input type="text" id="apikey" spellcheck="false" autocomplete="off">
+            </div>
+        </details>
     </section>
 
-    <section class="panel" aria-label="Visualisations">
+    <section class="panel" id="panel" aria-label="What happened">
+        <div class="happened">
+            <div class="eyebrow">what just happened</div>
+            <div class="caption" id="caption" aria-live="polite"><p class="plain">Nothing yet. Press step 1 to open two accounts.</p></div>
+            <a class="back" href="#steps">↑ back to the steps</a>
+        </div>
         <div class="tabs" role="tablist">
-            <button data-tab="map" class="on" role="tab" aria-selected="true">money map</button>
-            <button data-tab="flow" role="tab" aria-selected="false">event flow</button>
-            <button data-tab="journal" role="tab" aria-selected="false">journal</button>
+            <button data-tab="map" class="on" role="tab" aria-selected="true">balances</button>
+            <button data-tab="flow" role="tab" aria-selected="false">how it works inside</button>
+            <button data-tab="journal" role="tab" aria-selected="false">full record</button>
         </div>
         <div class="panes">
             <!-- TAB: money map — accounts as places + the api exchange that moved them -->
             <div class="pane map on" data-pane="map" aria-label="Money map and API exchange">
                 <div class="models">
-                    <div class="eyebrow">read models — projections (eventually consistent)<span id="sync" class="sync"></span></div>
-                    <div id="balances"><div class="empty">Balances appear once accounts exist. Watch the version tick as projections catch up.</div></div>
+                    <div class="eyebrow">who has how much <span class="aside">· updated a moment after each change</span><span id="sync" class="sync"></span></div>
+                    <div id="balances"><div class="empty">Balances appear here once the accounts exist.</div></div>
                 </div>
                 <div class="exchange">
-                    <div class="eyebrow">api exchange — what the caller sees</div>
-                    <div id="calls"><div class="empty">No calls yet. Run step 1.</div></div>
+                    <div class="eyebrow">the raw conversation <span class="aside">· what was asked and what the system answered</span></div>
+                    <div id="calls"><div class="empty">Nothing has been asked yet. Press step 1.</div></div>
                 </div>
             </div>
 
@@ -546,11 +566,11 @@ header .key label { font-size: 11px; letter-spacing: .14em; text-transform: uppe
             <!-- TAB: journal — the append-only log, the source of truth -->
             <div class="pane journal tape-col" data-pane="journal" aria-label="Event log">
                 <div class="tape-head">
-                    <div class="eyebrow">the journal — what was recorded</div>
-                    <p>The append-only event log is the source of truth; the balances and both diagrams are derived from it. Entry № is the global position. Dots thread one command’s correlation id across streams.</p>
+                    <div class="eyebrow">the journal — every change, in order</div>
+                    <p>Nothing here is ever edited or deleted: each change is added as a new line, and the balances are worked out from these lines. That is why the history can always be checked. <span class="aside">Engineers: this is the append-only event log; entry № is the global position, and dots thread one command’s correlation id across streams.</span></p>
                 </div>
                 <div class="tape" id="tape">
-                    <div class="row"><div class="pos">—</div><div class="body"><div class="payload">The log is empty. Every action appends here; nothing is ever updated in place.</div></div></div>
+                    <div class="row"><div class="pos">—</div><div class="body"><div class="payload">Empty so far. Every step adds lines here; nothing is ever changed afterwards.</div></div></div>
                 </div>
             </div>
         </div>
@@ -877,7 +897,23 @@ header .key label { font-size: 11px; letter-spacing: .14em; text-transform: uppe
         }
     }
 
-    const caption = (html, tone) => { const c = $("caption"); c.innerHTML = html; c.className = "caption" + (tone ? " " + tone : ""); };
+    // Narration, in two layers: a plain sentence for anyone, the engineering note behind a toggle
+    // (it stays open once a reader opens it). On a phone the result sits below the steps, so bring it into view.
+    let engOpen = false;
+    const caption = (plain, html, tone) => {
+        const c = $("caption");
+        c.innerHTML = '<p class="plain"></p><details class="eng"' + (engOpen ? " open" : "") + '><summary>How it works underneath</summary><div class="eng-text">' + html + "</div></details>";
+        c.querySelector(".plain").textContent = plain;
+        c.querySelector("details").addEventListener("toggle", (e) => { engOpen = e.target.open; });
+        c.className = "caption" + (tone ? " " + tone : "");
+        if (window.matchMedia("(max-width: 860px)").matches) $("panel").scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+    // The one step to press next stands out; the rest wait their turn.
+    const markNext = () => {
+        const order = ["s1", "s2", "s3", "s4", "s5"];
+        const next = order.find(id => !$(id).disabled && !$(id).classList.contains("done"));
+        order.forEach(id => $(id).closest(".step").classList.toggle("next", id === next));
+    };
     const enable = (...ids) => ids.forEach(id => { $(id).disabled = false; });
     const track = (kind, id, label) => { if (!state.streams.some(s => s.id === id)) state.streams.push({ kind, id, label }); };
 
@@ -1361,7 +1397,7 @@ header .key label { font-size: 11px; letter-spacing: .14em; text-transform: uppe
     $("s1").onclick = async () => {
         await openAccount("alice");
         await openAccount("bob");
-        caption("<strong>Two aggregates, two streams.</strong> Each account is an event stream; opening one appended its first event. The journal shows schema v2 events — v1 history would be upcast on read.");
+        caption("Two accounts now exist, Alice and Bob, both empty. Next, put some money into Alice’s account.", "<strong>Two aggregates, two streams.</strong> Each account is an event stream; opening one appended its first event. The journal shows schema v2 events — v1 history would be upcast on read.");
         enable("s2", "e2", "e3", "nlgo");
         await settleAndShow();
     };
@@ -1369,7 +1405,7 @@ header .key label { font-size: 11px; letter-spacing: .14em; text-transform: uppe
         const alice = await ensureAccount("alice");
         await api("POST", "/api/accounts/" + alice + "/deposits", { amount: 10000, currency: "USD" }, idem());
         moveMoney({ amount: 10000, from: "world", to: "alice" });
-        caption("<strong>Write, then read.</strong> The deposit appended an event; the balance is a projection that catches up asynchronously — watch its version tick. The API returned before the read model updated.");
+        caption("100.00 arrived in Alice’s account. The deposit was written down first; the balance you see caught up a moment later.", "<strong>Write, then read.</strong> The deposit appended an event; the balance is a projection that catches up asynchronously — watch its version tick. The API returned before the read model updated.");
         enable("s3", "s4");
         await settleAndShow();
     };
@@ -1383,6 +1419,8 @@ header .key label { font-size: 11px; letter-spacing: .14em; text-transform: uppe
         state.step3 = { body, key };
         state.usedKey = key;
         caption(failed
+            ? "The payment was refused because Alice did not have enough. No money moved, and the refusal itself is on record."
+            : "30.00 moved from Alice to Bob. The money was set aside first and only then handed over, so it could never be in two places at once.", failed
             ? "<strong>A business failure is an outcome, not an error.</strong> Alice was short, so the hold was refused — 201 with status <em>failed</em> and a reason, recorded on the transfer stream. No money moved."
             : "<strong>The saga, recorded.</strong> hold → post journal → settle, each step an event on the transfer stream (same correlation dot). Open the <em>event flow</em> tab to watch the saga unfold. The funds sat in <em>reserved</em> until settlement.");
         enable("s5", "e1", "e4");
@@ -1394,13 +1432,15 @@ header .key label { font-size: 11px; letter-spacing: .14em; text-transform: uppe
         const failed = r.json?.status === "failed";
         moveMoney({ amount: 50000, from: "alice", to: "bob", outcome: failed ? "refuse" : "settle", reason: r.json?.failureReason ?? "failed" });
         caption(failed
+            ? "Refused: Alice does not have 500.00. No money moved, and the failed attempt is on record."
+            : "Alice had enough this time, so the 500.00 went through.", failed
             ? "<strong>A business failure is an outcome, not an error.</strong> 201 with status <em>failed</em> and a reason — the attempt itself is a recorded fact on the transfer stream. No account event was written."
             : "<strong>Enough funds this run, so it settled.</strong> The same 500.00 that fails when Alice is short posts cleanly when she isn't — the check runs on the write side, not on these read-model cards. The animation follows the real <em>status</em>, not the button's label.");
         await settleAndShow();
     };
     $("s5").onclick = async () => {
         await api("POST", "/api/transfers", state.step3.body, state.step3.key);
-        caption("<strong>Same key, same payload → the stored response.</strong> The saga did not run again (no new events appended) — see the Idempotent-Replayed header. Retries are safe by construction.");
+        caption("The same payment was sent twice, and the money moved only once. The system recognised the repeat and gave the first answer again.", "<strong>Same key, same payload → the stored response.</strong> The saga did not run again (no new events appended) — see the Idempotent-Replayed header. Retries are safe by construction.");
         await settleAndShow();
     };
 
@@ -1452,7 +1492,7 @@ header .key label { font-size: 11px; letter-spacing: .14em; text-transform: uppe
         });
         await Promise.all(coins.map((l) =>
             glide(l.coin, [{ transform: l.tf(from) }, { transform: l.tf(mid) }], 900)));
-        caption("<strong>Both are at the gate.</strong> Each append wants the same next version of the racer stream — and the UNIQUE(stream, version) row can exist once.");
+        caption("Both payments are reaching for the same 50.00. Only one of them can have it.", "<strong>Both are at the gate.</strong> Each append wants the same next version of the racer stream — and the UNIQUE(stream, version) row can exist once.");
         await new Promise(r => setTimeout(r, 700));
         await Promise.all(coins.map(async (l) => {
             if (l.won) {
@@ -1480,13 +1520,13 @@ header .key label { font-size: 11px; letter-spacing: .14em; text-transform: uppe
     }
 
     $("race").onclick = async () => {
-        caption("<strong>1 · Setting up.</strong> Every run retires the old racer and opens a fresh one, funded with exactly 50.00 — enough for one of the two transfers. Watch the 50.00 arrive first.");
+        caption("Setting up: a fresh account gets exactly 50.00, enough for one of the two payments that follow.", "<strong>1 · Setting up.</strong> Every run retires the old racer and opens a fresh one, funded with exactly 50.00 — enough for one of the two transfers. Watch the 50.00 arrive first.");
         const src = await openAccount("racer");
         const dst = await ensureAccount("alice");
         await api("POST", "/api/accounts/" + src + "/deposits", { amount: 5000, currency: "USD" }, idem());
         await moveMoney({ amount: 5000, from: "world", to: "racer" });
         await refreshBalances();
-        caption("<strong>2 · Fired in the same instant.</strong> Requests A and B leave together — watch the map: two wires from racer, one gate on the route.");
+        caption("Two payments of 50.00 leave the same account at the same instant.", "<strong>2 · Fired in the same instant.</strong> Requests A and B leave together — watch the map: two wires from racer, one gate on the route.");
         const [a, b] = await Promise.all([
             api("POST", "/api/transfers", transferBody(src, dst, 5000), idem(), "A"),
             api("POST", "/api/transfers", transferBody(src, dst, 5000), idem(), "B"),
@@ -1504,6 +1544,8 @@ header .key label { font-size: 11px; letter-spacing: .14em; text-transform: uppe
         const loser = [a, b].find(r => r.json?.status === "failed");
         await raceOnMap([a, b]);
         caption(done === 1
+            ? "Exactly one payment went through and the other was refused: the 50.00 was spent once, never twice. Run it again and the winner may change, but the result never does."
+            : "Unexpected: " + done + " payments completed, and exactly one should have.", done === 1
             ? "<strong>3 · Exactly one won.</strong> The gate admitted one append; the loser’s <em>" + (loser?.json?.failureReason ?? "?") + "</em> is the losing side of the same race — refused before the hold, or beaten to the version slot mid-flight. Match A and B in the exchange; the journal keeps one hold→debit trail. Rerun it — the winner may swap, the invariant never does."
             : "<strong>Invariant check: " + done + " completed.</strong> Expected exactly 1 — inspect A and B in the exchange.", done === 1 ? "ok" : "bad");
         await settleAndShow();
@@ -1512,24 +1554,24 @@ header .key label { font-size: 11px; letter-spacing: .14em; text-transform: uppe
     /* ---------- failure design ---------- */
     $("e1").onclick = async () => {
         await api("POST", "/api/transfers", transferBody(state.accounts.alice, state.accounts.bob, 100), state.usedKey);
-        caption("<strong>Idempotency is payload-bound.</strong> The same key with a <em>different</em> body is a client bug, not a retry — 422, nothing executed.");
+        caption("Refused. A payment ID that was already used came back with different details, so the system treated it as a mistake and did nothing.", "<strong>Idempotency is payload-bound.</strong> The same key with a <em>different</em> body is a client bug, not a retry — 422, nothing executed.");
     };
     $("e2").onclick = async () => {
         const r = await api("POST", "/api/accounts/" + await ensureAccount("alice") + "/deposits", { amount: 0, currency: "USD" }, idem());
         moveMoney({ amount: 0, label: "0.00", from: "world", to: "alice", outcome: "refuse", at: 0.2, reason: (r.json?.errors?.[0]?.message ?? r.json?.detail ?? "rejected").slice(0, 40) });
-        caption("<strong>Validated at the boundary.</strong> Amounts are positive integers in minor units — the 422 names the field. The domain never saw this request.");
+        caption("Refused. A deposit has to be more than zero, and nothing was recorded.", "<strong>Validated at the boundary.</strong> Amounts are positive integers in minor units — the 422 names the field. The domain never saw this request.");
     };
     $("e3").onclick = async () => {
         const r = await api("POST", "/api/accounts/" + await ensureAccount("alice") + "/deposits", { amount: 1000, currency: "EUR" }, idem());
         moveMoney({ amount: 1000, label: "10.00 EUR", from: "world", to: "alice", outcome: "refuse", at: 0.2, reason: (r.json?.detail ?? "EUR into a USD account").slice(0, 40) });
-        caption("<strong>Money refuses mixed currencies.</strong> Accounts are single-currency; the Money value object rejects EUR into a USD account — 422 from the domain invariant.");
+        caption("Refused. Euros cannot go into a dollar account.", "<strong>Money refuses mixed currencies.</strong> Accounts are single-currency; the Money value object rejects EUR into a USD account — 422 from the domain invariant.");
     };
     $("e4").onclick = async () => {
         const ghost = crypto.randomUUID();
         const r = await api("POST", "/api/transfers", transferBody(await ensureAccount("alice"), ghost, 1000), idem());
         if (r.json?.transferId) track("transfers", r.json.transferId, "ghost");
         moveMoney({ amount: 1000, from: "alice", to: "ghost", outcome: "bounce", reason: r.json?.failureReason ?? "no such account" });
-        caption("<strong>Compensation, visible.</strong> The hold succeeded, the journal post found no destination, so the saga released the hold — <em>funds_held</em> then <em>hold_released</em> on alice’s stream, balance intact.");
+        caption("The payment failed because the receiving account does not exist. The money that had been set aside went straight back to Alice.", "<strong>Compensation, visible.</strong> The hold succeeded, the journal post found no destination, so the saga released the hold — <em>funds_held</em> then <em>hold_released</em> on alice’s stream, balance intact.");
         await settleAndShow();
     };
 
@@ -1539,6 +1581,10 @@ header .key label { font-size: 11px; letter-spacing: .14em; text-transform: uppe
         if (!q) return;
         const r = await api("GET", "/api/accounts/" + await ensureAccount("alice") + "/statement?q=" + encodeURIComponent(q));
         caption(r.status === 200
+            ? "Your question was turned into a search of Alice’s records, and the answer below comes from the recorded data."
+            : r.status === 501
+                ? "Questions in plain English are switched off on this server."
+                : "The question could not be understood (" + r.status + ").", r.status === 200
             ? "<strong>The model translated; SQL answered.</strong> The <em>interpretation</em> echoes the structured filter the question became — the LLM never sees the data, and aggregates are computed by the database."
             : r.status === 501
                 ? "<strong>Feature-flagged, honestly.</strong> NL queries are off (501) rather than silently returning the unfiltered statement. Set LLM_STATEMENT_QUERY_ENABLED=1 and an ANTHROPIC_API_KEY to enable."
@@ -1558,6 +1604,7 @@ header .key label { font-size: 11px; letter-spacing: .14em; text-transform: uppe
                 await original();
                 btn.classList.add("done");
                 btn.closest(".step")?.classList.add("done");
+                markNext();
             } finally {
                 inflight--;
                 btn.dataset.inflight = String(inflight);
@@ -1568,6 +1615,7 @@ header .key label { font-size: 11px; letter-spacing: .14em; text-transform: uppe
     $("nlq").addEventListener("keydown", (e) => { if (e.key === "Enter" && !$("nlgo").disabled) $("nlgo").click(); });
 
     /* ---------- boot ---------- */
+    markNext();
     buildNodes();
     $("sagaMatrix").append(buildSagaSteps());   // the step labels, once; lanes join per transfer
     drawRails();

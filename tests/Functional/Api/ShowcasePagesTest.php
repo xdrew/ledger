@@ -20,6 +20,10 @@ final class ShowcasePagesTest extends ApiTestCase
         self::assertStringContainsString('ledger-core', $html);
         self::assertStringContainsString('Double-spend race', $html);
         self::assertStringContainsString('the journal', $html);
+        // a reader with no engineering background is told what this is and what happened, in plain words
+        self::assertStringContainsString('keeps track of who has how much', $html);
+        self::assertStringContainsString('what just happened', $html);
+        self::assertStringContainsString('For engineers', $html);
     }
 
     #[Test]
