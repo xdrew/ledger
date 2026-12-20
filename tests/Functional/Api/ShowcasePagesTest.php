@@ -24,6 +24,10 @@ final class ShowcasePagesTest extends ApiTestCase
         self::assertStringContainsString('keeps track of who has how much', $html);
         self::assertStringContainsString('what just happened', $html);
         self::assertStringContainsString('For engineers', $html);
+        // the interactive diagram of one request's path, with the engineering diagram as a second view
+        self::assertStringContainsString('Simple view', $html);
+        self::assertStringContainsString('The record book', $html);
+        self::assertStringContainsString('Engineer view', $html);
     }
 
     #[Test]

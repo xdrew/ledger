@@ -451,7 +451,66 @@ header .links { margin-left: auto; display: flex; gap: 14px; font-size: 13.5px; 
 .feed .line .at.err { color: var(--red); }
 .feed .line.err { color: #E8A79A; }
 
+/* ---- the simple view: one request's path, in plain words ---- */
+.viewswitch { flex: 0 0 auto; display: flex; gap: 0; align-items: center; padding: 10px 18px 0; }
+.viewswitch button { width: auto; padding: 5px 14px; font-size: 12.5px; background: var(--ink); color: var(--faint); border-color: var(--line); }
+.viewswitch button + button { border-left: 0; }
+.viewswitch button.on { background: var(--ink-3); color: var(--paper); border-color: var(--mint); box-shadow: inset 0 -2px 0 var(--mint); }
+.viewswitch .replay { margin-left: auto; border-left: 1px solid var(--line); color: var(--paper-dim); }
+.simple[hidden], .engineer[hidden], .viewswitch [hidden] { display: none; }
+.engineer { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; overflow-y: auto; }
+#engineer .stage { flex: 0 0 auto; min-height: 700px; }
+.simple { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 12px 18px 20px; }
+.simple .shint, .sdetail .splain, .sdetail .swhy, .spay .sempty { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.simple .shint { color: var(--paper-dim); font-size: 14px; margin-bottom: 14px; max-width: 75ch; }
+.smap { position: relative; display: grid; gap: 22px 44px; grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-areas: "request checks record balances" "request checks record told"; align-items: center; }
+#swires { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+#swires line { stroke: #2C5145; stroke-width: 2; }
+#swires line.hot { stroke: var(--mint); stroke-width: 2.6; stroke-dasharray: 10 7; animation: march .45s linear infinite; }
+@media (prefers-reduced-motion: reduce) { #swires line.hot { animation: none; } }
+.st { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 4px; min-height: 96px; padding: 12px 14px;
+    background: var(--ink-2); border: 1px solid #2A4A3E; text-align: left; transition: border-color .2s, background .2s; }
+.st:hover:not(:disabled), .st.sel { border-color: var(--mint); background: var(--ink-3); }
+.st.sel { box-shadow: 0 0 0 1px var(--mint); }
+.st.lit { background: #24503F; border-color: var(--mint); }
+.st.lit.bad { background: #4A2018; border-color: var(--red); }
+.st .sn { font-size: 11px; color: var(--faint); letter-spacing: .14em; }
+.st .sname { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 16px; font-weight: 600; color: var(--paper); line-height: 1.25; }
+.st .sline { font-size: 12px; color: var(--paper-dim); }
+.st.book { background: var(--paper); border-color: var(--paper); }
+.st.book .sn, .st.book .sline { color: #4C5A52; }
+.st.book .sname { color: var(--ink); }
+.st.book:hover:not(:disabled), .st.book.sel { background: #F3EEDF; border-color: var(--mint); }
+.st.book.lit { background: #D9F0DD; }
+.st .slines { display: flex; flex-direction: column; gap: 1px; margin-top: 4px; font-size: 11.5px; color: var(--ink); }
+.st .slines span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.st .slines span.bad { color: #A12A16; }
+.stoken { position: absolute; left: 0; top: 0; z-index: 3; pointer-events: none; white-space: nowrap; padding: 3px 9px; border-radius: 12px;
+    font-size: 12px; background: var(--mint); color: var(--ink); font-weight: 600; box-shadow: 0 2px 10px rgba(0,0,0,.4); }
+.stoken.bad { background: var(--red); color: #fff; }
+.stoken.out { background: var(--amber); }
+.sdetail { margin-top: 16px; padding: 12px 14px; border-left: 3px solid var(--mint); background: var(--ink-2); min-height: 92px; }
+.sdetail h3 { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 16px; margin-bottom: 4px; }
+.sdetail .splain { font-size: 15px; line-height: 1.5; color: var(--paper); max-width: 78ch; }
+.sdetail .swhy { font-size: 14px; color: var(--paper-dim); margin-top: 6px; max-width: 78ch; }
+.sdetail .seng { font-size: 12px; color: var(--faint); margin-top: 8px; }
+.spay { margin-top: 18px; }
+.spay .sempty { color: var(--paper-dim); font-size: 14px; }
+.sprow { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 7px 0; border-top: 1px solid var(--line); }
+.sprow .splabel { flex: 0 0 190px; font-size: 13px; color: var(--paper); }
+.sprow .spsteps { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.sprow .spstep { font-size: 12px; padding: 3px 9px; border: 1px solid #2A4A3E; color: var(--faint); border-radius: 12px; }
+.sprow .spstep.done { border-color: var(--mint); color: var(--ink); background: var(--mint); }
+.sprow .spstep.bad { border-color: var(--red); color: #fff; background: var(--red); }
+.sprow .sparrow { color: var(--faint); font-size: 12px; }
+.sprow .spnote { font-size: 12px; color: var(--amber); }
+
 @media (max-width: 860px) {
+    .smap { grid-template-columns: 1fr; grid-template-areas: "request" "checks" "record" "balances" "told"; gap: 14px; }
+    .st { min-height: 0; }
+    .sprow .splabel { flex-basis: 100%; }
+    .viewswitch .replay { margin-left: 8px; }
     .layout { grid-template-columns: 1fr; height: auto; }
     .happened .back { display: inline-block; }
     .tabs button { flex: 1 1 0; padding: 9px 6px; letter-spacing: .06em; text-align: center; }
@@ -536,6 +595,28 @@ header .links { margin-left: auto; display: flex; gap: 14px; font-size: 13.5px; 
 
             <!-- TAB: event flow — one event through the machine, driven by the same calls -->
             <div class="pane flow" data-pane="flow" aria-label="Data flow">
+                <div class="viewswitch" role="tablist" aria-label="Level of detail">
+                    <button data-view="simple" class="on" role="tab" aria-selected="true">Simple view</button>
+                    <button data-view="engineer" role="tab" aria-selected="false">Engineer view</button>
+                    <button id="sreplay" class="replay" disabled title="Play the journey of the last request again">↻ replay the last request</button>
+                </div>
+                <div class="simple" id="simple">
+                    <p class="shint">Each request takes this path. Run one of the steps and watch it travel; click any box to see what it does.</p>
+                    <div class="smap" id="smap">
+                        <svg id="swires" aria-hidden="true"></svg>
+                        <button class="st" data-st="request" style="grid-area: request"><span class="sn">1</span><span class="sname">A request comes in</span><span class="sline" id="sc-request">waiting for the first one</span></button>
+                        <button class="st" data-st="checks" style="grid-area: checks"><span class="sn">2</span><span class="sname">Safety checks</span><span class="sline" id="sc-checks">enough money? a repeat?</span></button>
+                        <button class="st book" data-st="record" style="grid-area: record"><span class="sn">3</span><span class="sname">The record book</span><span class="sline" id="sc-record">0 lines written</span><span class="slines" id="sbook"></span></button>
+                        <button class="st" data-st="balances" style="grid-area: balances"><span class="sn">4</span><span class="sname">Balances</span><span class="sline" id="sc-balances">worked out from the book</span></button>
+                        <button class="st" data-st="told" style="grid-area: told"><span class="sn">5</span><span class="sname">Other systems are told</span><span class="sline" id="sc-told">0 announcements</span></button>
+                    </div>
+                    <div class="sdetail" id="sdetail" aria-live="polite"><p class="splain">Click a box above to see what happens there and why it matters.</p></div>
+                    <div class="spay">
+                        <div class="eyebrow">a payment, step by step</div>
+                        <div id="spayments"><p class="sempty">Payments appear here from step 3 on: money is set aside first, then written in the books, then handed over.</p></div>
+                    </div>
+                </div>
+                <div class="engineer" id="engineer" hidden>
                 <div class="stage" id="stage">
                     <svg id="rails" aria-hidden="true"></svg>
                     <div class="zone zone-api">◖ api process · roadrunner http — synchronous write</div>
@@ -560,6 +641,7 @@ header .links { margin-left: auto; display: flex; gap: 14px; font-size: 13.5px; 
                         <span class="lag"><span class="eyebrow" style="margin:0">trace</span> <span id="lagTag"></span></span>
                     </div>
                     <div class="feed" id="feed"></div>
+                </div>
                 </div>
             </div>
 
@@ -771,7 +853,7 @@ header .links { margin-left: auto; display: flex; gap: 14px; font-size: 13.5px; 
             tape.append(row);
             bump("journal");
             // feed the very same event into the flow diagram (write-side hop → log → fan-out)
-            flowIngest({ pos: e.globalPosition, type: e.type, corr: e.correlationId || null, sid: e.sid, slabel: e.label, acct: e.streamType === "account" ? e.label : null });
+            flowIngest({ pos: e.globalPosition, type: e.type, corr: e.correlationId || null, sid: e.sid, slabel: e.label, acct: e.streamType === "account" ? e.label : null, amount: typeof e.payload?.amount === "number" ? e.payload.amount : null });
         }
         tape.lastElementChild?.scrollIntoView({ block: "nearest" });
     }
@@ -1298,6 +1380,7 @@ header .links { margin-left: auto; display: flex; gap: 14px; font-size: 13.5px; 
                 await movePkt("outbox", "subscribers", { label: short(ev.type) + " #" + ev.pos, cls: "out", ms: speedMs() * 0.7 });
                 published += 1;
                 outboxCkpt = ev.seq;
+                simple.told(ev);
                 stageStamp("subscribers", "▲ NOTIFY", "ok");
                 setSub("subscribers", "ledger_events · " + published + " sent", "ok");
                 const lag = head - outboxCkpt;
@@ -1319,6 +1402,7 @@ header .links { margin-left: auto; display: flex; gap: 14px; font-size: 13.5px; 
                 flash("projections", "rgba(217,164,65,.24)", "#D9A441");
                 await movePkt("projections", "readmodel", { label: short(ev.type), cls: "proj", ms: speedMs() * 0.75 });
                 projCkpt = ev.seq;
+                simple.projected(ev);
                 setSub("readmodel", "updated ▸ #" + ev.pos, "ok");
                 flash("readmodel", "rgba(217,164,65,.20)", "#D9A441");
                 const lag = head - projCkpt;
@@ -1349,6 +1433,7 @@ header .links { margin-left: auto; display: flex; gap: 14px; font-size: 13.5px; 
             if (!seenCorr.has(ck)) {
                 seenCorr.add(ck);
                 dispatched += 1;
+                simple.request(ev);
                 setSub("command", "dispatched " + dispatched);
                 flash("command");
                 await movePkt("command", "aggregate", { label: cmdLabel(ev) + " →", cls: "cmd", ms: speedMs() });
@@ -1359,6 +1444,7 @@ header .links { margin-left: auto; display: flex; gap: 14px; font-size: 13.5px; 
             flashChip(ctx);
             await movePkt("aggregate", "log", { label: emitterOf(ev) + " ▸ " + short(ev.type), cls: "evt", ms: speedMs() * 0.9 });
             appendEvent(ev);
+            simple.recorded(ev);
             driveSaga(ev);
             await sleep(300);
         }
@@ -1613,6 +1699,176 @@ header .links { margin-left: auto; display: flex; gap: 14px; font-size: 13.5px; 
         };
     }
     $("nlq").addEventListener("keydown", (e) => { if (e.key === "Enter" && !$("nlgo").disabled) $("nlgo").click(); });
+
+    /* ---------- the simple view: the same real events, told as one request's journey ---------- */
+    const simple = (() => {
+        const map = $("smap"), wires = $("swires");
+        const sts = Object.fromEntries([...map.querySelectorAll(".st")].map(b => [b.dataset.st, b]));
+        const WIRES = [["request", "checks"], ["checks", "record"], ["record", "balances"], ["record", "told"]];
+        const INFO = {
+            request: ["A request comes in", "An app or a person asks the ledger to do something: open an account, add money, send a payment.",
+                "Every request carries its own ID, so if the same one arrives twice (a lost connection, an impatient double click) it is recognised and not carried out again.",
+                "HTTP API on RoadRunner, API key, Idempotency-Key header, in-process command bus"],
+            checks: ["Safety checks", "Before anything is written, the rules are checked: does the account exist, is there enough money, is the amount valid?",
+                "When two requests reach for the same money at the same moment, only one can pass. That is what stops money from being spent twice.",
+                "aggregates enforce the invariants; optimistic concurrency on UNIQUE(stream, version); a saga for transfers"],
+            record: ["The record book", "Every change is written as a new line, in order. Lines are never edited and never erased.",
+                "This book is the truth. Everything else on this page is worked out from it, so any balance can be checked again from the very first line.",
+                "append-only event store in PostgreSQL, which doubles as the transactional outbox"],
+            balances: ["Balances", "Who has how much, worked out from the record book a moment after each new line.",
+                "If this summary were ever lost or wrong, it could be rebuilt from the book. Nothing is stored only here.",
+                "read-model projections: eventually consistent, checkpointed, rebuildable"],
+            told: ["Other systems are told", "Each new line is announced to other systems that may care, such as notifications or reporting.",
+                "Every announcement is delivered at least once, even if the system crashes in the middle.",
+                "outbox relay with a checkpoint, pg NOTIFY, at-least-once delivery, consumers de-duplicate by event id"],
+        };
+        const PLAIN = { account_opened: "account opened", funds_deposited: "money paid in", funds_held: "money set aside", hold_released: "set-aside money returned",
+            funds_debited: "money taken out", funds_credited: "money added", transfer_initiated: "payment requested", transfer_held: "payment: money set aside",
+            transfer_posted: "payment written in the books", transfer_completed: "payment completed", transfer_failed: "payment refused", journal_entry_posted: "entry written in the books" };
+        const ASK = { account_opened: "open an account", funds_deposited: "add money", funds_held: "send a payment", transfer_initiated: "send a payment" };
+        const PAYNAME = { t1: "30.00 from Alice to Bob", t2: "500.00 from Alice to Bob", race: "50.00, one of the two at once", ghost: "to an account that doesn’t exist" };
+        const cap = (t) => t ? t.charAt(0).toUpperCase() + t.slice(1) : t;
+        const plainOf = (ev) => (ev.acct ? cap(ev.acct) + ": " : "") + (PLAIN[short(ev.type)] || short(ev.type).replace(/_/g, " ")) + (ev.amount ? " " + money(ev.amount) : "");
+        const isBad = (ev) => /failed/.test(ev.type);
+
+        function drawWires() {
+            const box = map.getBoundingClientRect();
+            wires.setAttribute("viewBox", "0 0 " + box.width + " " + box.height);
+            wires.innerHTML = "";
+            for (const [a, b] of WIRES) {
+                const ra = sts[a].getBoundingClientRect(), rb = sts[b].getBoundingClientRect();
+                const stacked = rb.top >= ra.bottom - 1 && Math.abs(ra.left - rb.left) < 4;      // phone: boxes in one column
+                const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+                const pts = stacked
+                    ? [ra.left + ra.width / 2, ra.bottom, rb.left + rb.width / 2, rb.top]
+                    : [ra.right, ra.top + ra.height / 2, rb.left, rb.top + rb.height / 2];
+                line.setAttribute("x1", pts[0] - box.left); line.setAttribute("y1", pts[1] - box.top);
+                line.setAttribute("x2", pts[2] - box.left); line.setAttribute("y2", pts[3] - box.top);
+                line.dataset.wire = a + ">" + b;
+                wires.append(line);
+            }
+        }
+        const centre = (id) => { const box = map.getBoundingClientRect(), r = sts[id].getBoundingClientRect(); return { x: r.left - box.left + r.width / 2, y: r.top - box.top + r.height / 2 }; };
+        const light = (id, bad) => { const n = sts[id]; n.classList.add("lit"); n.classList.toggle("bad", !!bad); setTimeout(() => n.classList.remove("lit", "bad"), 900); };
+
+        // A labelled token travels from one box to the next; it never holds up the real pipeline.
+        async function travel(from, to, label, cls) {
+            if (noMotion || $("simple").offsetParent === null) { light(to, cls === "bad"); return; }
+            const wire = wires.querySelector('[data-wire="' + from + ">" + to + '"]');
+            wire?.classList.add("hot");
+            const tok = el("div", "stoken" + (cls ? " " + cls : ""), label);
+            map.append(tok);
+            const a = centre(from), b = centre(to), w = tok.offsetWidth / 2, h = tok.offsetHeight / 2;
+            await tok.animate([{ transform: `translate(${a.x - w}px, ${a.y - h}px)`, opacity: .2 }, { opacity: 1, offset: .15 }, { transform: `translate(${b.x - w}px, ${b.y - h}px)`, opacity: 1 }],
+                { duration: Math.max(500, speedMs() * 0.8), easing: "ease-in-out", fill: "forwards" }).finished;
+            tok.remove();
+            wire?.classList.remove("hot");
+            light(to, cls === "bad");
+        }
+
+        let requests = 0, lines = 0, told = 0, batch = [], batchOpen = false;
+        function request(ev) {
+            requests += 1;
+            $("sc-request").textContent = requests + (requests === 1 ? " request so far" : " requests so far");
+            if (!batchOpen) { batch = []; batchOpen = true; setTimeout(() => { batchOpen = false; }, 4000); }
+            batch.push({ k: "request", ev });
+            light("request");
+            travel("request", "checks", "asked to " + (ASK[short(ev.type)] || "make a change"));
+        }
+        function recorded(ev) {
+            lines += 1;
+            $("sc-record").textContent = lines + (lines === 1 ? " line written" : " lines written");
+            const row = el("span", isBad(ev) ? "bad" : "", "№" + ev.pos + " " + plainOf(ev));
+            $("sbook").append(row);
+            while ($("sbook").children.length > 4) $("sbook").firstElementChild.remove();
+            batch.push({ k: "recorded", ev });
+            $("sreplay").disabled = false;
+            $("sc-checks").textContent = isBad(ev) ? "refused: the rules said no" : "passed";
+            travel("checks", "record", plainOf(ev), isBad(ev) ? "bad" : "");
+            payment(ev);
+        }
+        function projected(ev) {
+            $("sc-balances").textContent = "up to date with line №" + ev.pos;
+            travel("record", "balances", "update the totals");
+        }
+        function toldOne(ev) {
+            told += 1;
+            $("sc-told").textContent = told + (told === 1 ? " announcement" : " announcements");
+            travel("record", "told", "announce №" + ev.pos, "out");
+        }
+
+        // One row per payment: asked → set aside → in the books → handed over, or refused where it stopped.
+        const pays = new Map();
+        const PSTEPS = ["asked", "money set aside", "written in the books", "handed over"];
+        const PAT = { transfer_initiated: 0, transfer_held: 1, transfer_posted: 2, transfer_completed: 3 };
+        function payment(ev) {
+            const s = short(ev.type);
+            if (s === "hold_released") {
+                const last = [...pays.values()].pop();
+                if (last) last.note.textContent = "the money that was set aside went back";
+                return;
+            }
+            if (!(s in PAT) && s !== "transfer_failed") return;
+            const key = ev.sid || ev.corr;
+            let pay = pays.get(key);
+            if (!pay) {
+                const host = $("spayments");
+                if (!pays.size) host.innerHTML = "";
+                const row = el("div", "sprow");
+                row.append(el("div", "splabel", PAYNAME[ev.slabel] || "payment …" + String(key).slice(-4)));
+                const steps = el("div", "spsteps");
+                const cells = PSTEPS.map((t, i) => { if (i) steps.append(el("span", "sparrow", "→")); const c = el("span", "spstep", t); steps.append(c); return c; });
+                const note = el("span", "spnote");
+                row.append(steps, note);
+                host.prepend(row);
+                while (host.children.length > 6) host.lastElementChild.remove();
+                pay = { cells, note, at: -1 };
+                pays.set(key, pay);
+            }
+            if (s === "transfer_failed") {
+                const stop = Math.min(pay.at + 1, PSTEPS.length - 1);
+                pay.cells[stop].classList.add("bad");
+                pay.cells[stop].textContent = "refused";
+                return;
+            }
+            pay.at = PAT[s];
+            for (let i = 0; i <= pay.at; i++) pay.cells[i].classList.add("done");
+        }
+
+        function select(id) {
+            for (const [k, n] of Object.entries(sts)) n.classList.toggle("sel", k === id);
+            const [title, what, why, eng] = INFO[id];
+            const d = $("sdetail");
+            d.innerHTML = "";
+            d.append(el("h3", "", title), el("p", "splain", what), el("p", "swhy", why), el("p", "seng", "Engineers call this: " + eng));
+        }
+        for (const [id, n] of Object.entries(sts)) n.addEventListener("click", () => select(id));
+
+        $("sreplay").addEventListener("click", async () => {
+            const steps = batch.slice();
+            $("sreplay").disabled = true;
+            for (const { k, ev } of steps) {
+                if (k === "request") { light("request"); await travel("request", "checks", "asked to " + (ASK[short(ev.type)] || "make a change")); }
+                else {
+                    await travel("checks", "record", plainOf(ev), isBad(ev) ? "bad" : "");
+                    await Promise.all([travel("record", "balances", "update the totals"), travel("record", "told", "announce №" + ev.pos, "out")]);
+                }
+            }
+            $("sreplay").disabled = false;
+        });
+
+        const viewBtns = [...document.querySelectorAll(".viewswitch button[data-view]")];
+        for (const b of viewBtns) b.addEventListener("click", () => {
+            const eng = b.dataset.view === "engineer";
+            viewBtns.forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-selected", String(x === b)); });
+            $("simple").hidden = eng;
+            $("engineer").hidden = !eng;
+            $("sreplay").hidden = eng;
+            if (eng) drawRails(); else drawWires();
+        });
+        new ResizeObserver(drawWires).observe(map);
+        return { request, recorded, projected, told: toldOne };
+    })();
 
     /* ---------- boot ---------- */
     markNext();
