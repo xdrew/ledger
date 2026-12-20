@@ -51,4 +51,28 @@ final class ShowcasePagesTest extends ApiTestCase
         self::assertArrayHasKey('/api/accounts/{id}/events', $paths);
         self::assertArrayHasKey('/api/transfers/{id}/events', $paths);
     }
+
+    #[Test]
+    public function thePageSaysWhoseWorkItIsAndOffersTheOnePressTour(): void
+    {
+        $this->client->request('GET', '/');
+
+        $html = (string) $this->client->getResponse()->getContent();
+        self::assertStringContainsString('Built by', $html);
+        self::assertStringContainsString('https://avelent.work', $html);
+        self::assertStringContainsString('Play the whole story', $html);
+        self::assertStringContainsString('never spent twice', $html);
+        self::assertStringContainsString('property="og:image" content="https://ledger.avelent.work/og.png"', $html);
+    }
+
+    #[Test]
+    public function theLinkPreviewPictureIsServedWithoutAKey(): void
+    {
+        $this->client->request('GET', '/og.png');
+
+        $response = $this->client->getResponse();
+        self::assertSame(200, $response->getStatusCode());
+        self::assertSame('image/png', $response->headers->get('Content-Type'));
+        self::assertStringStartsWith("\x89PNG", (string) $response->getContent());
+    }
 }

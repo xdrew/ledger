@@ -12,7 +12,18 @@
   gtag('config', 'G-J1F92KLWPX');
 </script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230E1F1A'/%3E%3Cpath d='M4 3h2v10h6v-2h2v4H4z' fill='%23EAE4D3'/%3E%3C/svg%3E">
-<title>ledger-core · playground</title>
+<title>A payment ledger you can try · Andrei Velent</title>
+<meta name="description" content="A working payment ledger you can press buttons on: money is never lost and never spent twice, even when two payments arrive at the same instant. Built by Andrei Velent.">
+<meta name="author" content="Andrei Velent">
+<link rel="canonical" href="https://ledger.avelent.work/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ledger.avelent.work/">
+<meta property="og:title" content="A payment ledger you can try">
+<meta property="og:description" content="Press a button, watch real money rules at work: nothing is lost and nothing is spent twice, even when two payments arrive at the same instant. Built by Andrei Velent.">
+<meta property="og:image" content="https://ledger.avelent.work/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 :root {
     --ink: #0E1F1A;
@@ -115,7 +126,18 @@ header .links { margin-left: auto; display: flex; gap: 14px; font-size: 13.5px; 
 /* prose a non-engineer reads is set in a plain sans; data and code stay monospace */
 .lead, .caption .plain, .eng-box p, .tape-head p, header h1, .scenarios .step button, .nl button { font-family: var(--sans); }
 .scenarios .step button { font-size: 14.5px; line-height: 1.35; padding: 8px 10px; }
-.lead { font-size: 15px; line-height: 1.5; color: var(--paper); margin-bottom: 18px; }
+.lead { font-size: 15px; line-height: 1.5; color: var(--paper-dim); margin-bottom: 14px; }
+.lead strong { color: var(--paper); font-weight: 600; }
+header .byline { font-family: var(--sans); font-size: 13.5px; color: var(--paper-dim); }
+.play { font-family: var(--sans); font-size: 15px; font-weight: 600; padding: 10px 12px; border-color: var(--mint); color: var(--mint); background: transparent; }
+.play .aside { font-weight: 400; }
+.play.playing { color: var(--paper); border-color: #2A4A3E; }
+/* one filled control at a time: the tour before anything has run, the next step after */
+.fresh .play { background: var(--settle); color: var(--paper); }
+.fresh .play .aside { color: var(--paper-dim); }
+.fresh .scenarios .step.next button { background: var(--ink-3); font-weight: 400; }
+.fresh .scenarios .step.next .n { background: transparent; color: var(--mint); }
+.facts { font-family: var(--sans); font-size: 12.5px; line-height: 1.5; color: var(--faint); margin-top: 10px; }
 .aside { text-transform: none; letter-spacing: 0; color: var(--faint); }
 .scenarios .step.next button { background: var(--settle); border-color: var(--mint); font-weight: 600; }
 .scenarios .step.next .n { color: var(--ink); background: var(--mint); border-color: var(--mint); font-weight: 600; }
@@ -522,9 +544,10 @@ header .links { margin-left: auto; display: flex; gap: 14px; font-size: 13.5px; 
 }
 </style>
 </head>
-<body>
+<body class="fresh">
 <header>
     <h1>A payment ledger you can try <span class="dim">· ledger-core, <span class="live">●</span> running live</span></h1>
+    <p class="byline">Built by <a href="https://avelent.work" rel="author">Andrei Velent</a>, Staff Software Engineer · <a href="https://avelent.work">about me and contact</a></p>
     <nav class="links">
         <a href="/api/docs">api docs</a>
         <a id="lnk-grafana" href="http://localhost:3000" rel="noopener">grafana</a>
@@ -536,9 +559,13 @@ header .links { margin-left: auto; display: flex; gap: 14px; font-size: 13.5px; 
 <div class="layout">
     <section class="col scenarios" id="steps" aria-label="Steps to try">
         <p class="lead">This is the part of a bank or payment app that keeps track of who has how much.
-            Press the steps in order and watch the money move. Nothing is staged: every button talks to the real running system.</p>
+            <strong>Money is never lost and never spent twice</strong>, even when two payments arrive at the same instant or something fails halfway.
+            Nothing here is staged: every button talks to the real running system.</p>
 
-        <div class="eyebrow">try it in five steps</div>
+        <button id="play" class="play">▶ Play the whole story <span class="aside">· under a minute</span></button>
+        <p class="facts">About 250 automated tests · 98% mutation score · deployed to Kubernetes by CI · PHP 8.5, Symfony 8, PostgreSQL 18</p>
+
+        <div class="eyebrow divider">or go step by step</div>
         <div class="step"><span class="n">1</span><button id="s1">Open two accounts: Alice and Bob</button></div>
         <div class="step"><span class="n">2</span><button id="s2" disabled>Put 100.00 into Alice’s account</button></div>
         <div class="step"><span class="n">3</span><button id="s3" disabled>Send 30.00 from Alice to Bob</button></div>
@@ -573,7 +600,7 @@ header .links { margin-left: auto; display: flex; gap: 14px; font-size: 13.5px; 
     <section class="panel" id="panel" aria-label="What happened">
         <div class="happened">
             <div class="eyebrow">what just happened</div>
-            <div class="caption" id="caption" aria-live="polite"><p class="plain">Nothing yet. Press step 1 to open two accounts.</p></div>
+            <div class="caption" id="caption" aria-live="polite"><p class="plain">Nothing yet. Play the whole story, or press step 1 to open two accounts.</p></div>
             <a class="back" href="#steps">↑ back to the steps</a>
         </div>
         <div class="tabs" role="tablist">
@@ -590,7 +617,7 @@ header .links { margin-left: auto; display: flex; gap: 14px; font-size: 13.5px; 
                 </div>
                 <div class="exchange">
                     <div class="eyebrow">the raw conversation <span class="aside">· what was asked and what the system answered</span></div>
-                    <div id="calls"><div class="empty">Nothing has been asked yet. Press step 1.</div></div>
+                    <div id="calls"><div class="empty">Nothing has been asked yet.</div></div>
                 </div>
             </div>
 
@@ -1693,6 +1720,7 @@ header .links { margin-left: auto; display: flex; gap: 14px; font-size: 13.5px; 
                 await original();
                 btn.classList.add("done");
                 btn.closest(".step")?.classList.add("done");
+                document.body.classList.remove("fresh");
                 markNext();
             } finally {
                 inflight--;
@@ -1872,6 +1900,31 @@ header .links { margin-left: auto; display: flex; gap: 14px; font-size: 13.5px; 
         new ResizeObserver(drawWires).observe(map);
         return { request, recorded, projected, told: toldOne };
     })();
+
+    /* ---------- the tour: presses the five steps and the race for the visitor, pausing to let each result be read ---------- */
+    const TOUR = [["s1", "map"], ["s2", "map"], ["s3", "flow"], ["s4", "flow"], ["s5", "flow"], ["race", "map"]];
+    let touring = false;
+    $("play").onclick = async () => {
+        const btn = $("play");
+        if (touring) { touring = false; return; }          // a second press stops after the current step
+        touring = true;
+        btn.classList.add("playing");
+        document.body.classList.remove("fresh");
+        try {
+            for (let i = 0; i < TOUR.length && touring; i++) {
+                const [id, tab] = TOUR[i];
+                btn.textContent = "■ Stop · " + (i + 1) + " of " + TOUR.length;
+                activateTab(tab);
+                $(id).closest(".step").scrollIntoView({ block: "nearest" });
+                await $(id).onclick();
+                await sleep(noMotion ? 1800 : id === "race" ? 2500 : 4200);
+            }
+        } finally {
+            touring = false;
+            btn.classList.remove("playing");
+            btn.textContent = "↻ Play it again";
+        }
+    };
 
     /* ---------- boot ---------- */
     markNext();

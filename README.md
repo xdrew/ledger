@@ -2,7 +2,7 @@
 
 An event-sourced payment ledger — the backend internals of a wallet / neobank-style
 service. Built for **correctness of money under concurrency**: no lost updates, no
-double-spend, full auditability. Backend only (no UI).
+double-spend, full auditability. A backend; its only UI is the live showcase page below.
 
 Work proceeds strictly through [OpenSpec](https://github.com/Fission-AI/OpenSpec); see
 `openspec/project.md` for vision, stack, and architecture, and `openspec/changes/` for the
